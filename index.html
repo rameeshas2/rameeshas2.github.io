@@ -1,273 +1,393 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Rameesha Shahid | Portfolio</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="porto.css" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rameesha Shahid — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Cormorant+Garamond:ital,wght@0,500;1,500;1,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --wine:#210d13;
+    --wine-2:#341521;
+    --wine-3:#3f1a29;
+    --line:#5a2c3d;
+    --blush:#f6d2dd;
+    --rose:#e6a2b8;
+    --gold:#cfa25e;
+    --gold-soft:#cfa25e55;
+    --cream:#f8ede8;
+    --dim:#c9a3ad;
+    --display:'Playfair Display', serif;
+    --accent-font:'Cormorant Garamond', serif;
+    --body:'Manrope', sans-serif;
+  }
+  *{margin:0; padding:0; box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:
+      radial-gradient(ellipse 70% 40% at 15% 0%, #4a1d2d 0%, transparent 60%),
+      radial-gradient(ellipse 60% 40% at 100% 30%, #3a1a28 0%, transparent 55%),
+      var(--wine);
+    color:var(--cream);
+    font-family:var(--body);
+    line-height:1.65;
+  }
+  @media (prefers-reduced-motion: reduce){ *{animation:none !important; transition:none !important;} }
+  a{color:inherit; text-decoration:none;}
+  .wrap{max-width:1120px; margin:0 auto; padding:0 32px;}
+
+  .divider{display:flex; align-items:center; gap:14px; margin:0 0 46px;}
+  .divider .rule{flex:1; height:1px; background:linear-gradient(90deg, transparent, var(--gold), transparent);}
+  .divider svg{flex-shrink:0;}
+
+  .seal{
+    width:78px; height:78px; border-radius:50%;
+    border:1px solid var(--gold);
+    display:flex; align-items:center; justify-content:center; flex-direction:column;
+    position:relative;
+  }
+  .seal::before{
+    content:'';
+    position:absolute; inset:6px;
+    border:1px solid var(--gold-soft);
+    border-radius:50%;
+  }
+  .seal .n{font-family:var(--display); font-size:1.1rem; font-weight:600; color:var(--gold);}
+  .seal .l{font-family:var(--accent-font); font-style:italic; font-size:10px; color:var(--dim); letter-spacing:0.03em; margin-top:1px;}
+
+  nav{position:fixed; top:0; left:0; right:0; z-index:50; background:rgba(33,13,19,0.82); backdrop-filter:blur(10px); border-bottom:1px solid var(--line);}
+  nav .wrap{display:flex; align-items:center; justify-content:space-between; height:70px;}
+  .brand{font-family:var(--display); font-size:1.15rem; letter-spacing:0.02em;}
+  .brand em{color:var(--gold); font-style:italic;}
+  .navlinks{display:flex; gap:30px; font-family:var(--accent-font); font-style:italic; font-size:16px; color:var(--dim);}
+  .navlinks a:hover{color:var(--blush);}
+  @media (max-width:640px){.navlinks{display:none;}}
+
+  header.hero{min-height:100vh; display:flex; align-items:center; padding-top:70px; position:relative;}
+  .hero-inner{width:100%; text-align:center; display:flex; flex-direction:column; align-items:center;}
+  .eyebrow{font-family:var(--accent-font); font-style:italic; font-size:1.15rem; color:var(--rose); margin-bottom:18px; letter-spacing:0.02em;}
+  h1{font-family:var(--display); font-weight:700; font-size:clamp(2.6rem,7vw,5.2rem); letter-spacing:0.01em; line-height:1.05;}
+  .flourish-under{width:120px; height:14px; margin:22px auto 26px;}
+  .hero-tag{font-size:1.05rem; color:var(--dim); max-width:560px; margin:0 auto;}
+  .hero-cta{display:flex; gap:16px; margin-top:38px; flex-wrap:wrap; justify-content:center;}
+  .btn{font-family:var(--body); font-weight:600; font-size:14px; padding:13px 28px; border-radius:999px; transition:all 0.25s;}
+  .btn-primary{background:linear-gradient(135deg, var(--rose), var(--gold)); color:#2a0f18;}
+  .btn-primary:hover{filter:brightness(1.08); box-shadow:0 6px 24px var(--gold-soft);}
+  .btn-outline{border:1px solid var(--gold); color:var(--cream);}
+  .btn-outline:hover{background:var(--wine-3);}
+
+  .seals-row{display:flex; gap:34px; justify-content:center; margin-top:76px; flex-wrap:wrap;}
+  .seal-block{text-align:center;}
+  .seal-block .cap{font-family:var(--accent-font); font-style:italic; font-size:13px; color:var(--dim); margin-top:10px;}
+
+  section{padding:110px 0;}
+  .section-head{text-align:center; margin-bottom:56px;}
+  .section-eyebrow{font-family:var(--accent-font); font-style:italic; color:var(--rose); font-size:1.05rem; margin-bottom:8px;}
+  h2{font-family:var(--display); font-size:clamp(1.9rem,3.6vw,2.7rem); font-weight:600;}
+
+  .about-text{max-width:680px; margin:0 auto; font-size:1.05rem; color:var(--dim); text-align:center;}
+  .about-text .drop{float:left; font-family:var(--display); font-size:4.2rem; line-height:0.8; padding:8px 10px 0 0; color:var(--gold); font-weight:700;}
+  .about-text p{text-align:left;}
+
+  .certs{display:flex; gap:16px; justify-content:center; flex-wrap:wrap; margin-top:44px;}
+  .cert-chip{font-family:var(--accent-font); font-style:italic; font-size:15px; padding:10px 22px; border:1px solid var(--line); border-radius:999px; color:var(--dim);}
+
+  .project-grid{display:grid; grid-template-columns:repeat(3, 1fr); gap:22px;}
+  @media (max-width:900px){.project-grid{grid-template-columns:repeat(2,1fr);}}
+  @media (max-width:640px){.project-grid{grid-template-columns:1fr;}}
+  .card{
+    background:linear-gradient(160deg, var(--wine-2), var(--wine-3));
+    border:1px solid var(--line);
+    border-radius:6px;
+    padding:24px 22px;
+    position:relative;
+    transition:transform 0.25s, border-color 0.25s;
+    display:flex; flex-direction:column;
+  }
+  .card:hover{transform:translateY(-4px); border-color:var(--gold);}
+  .ribbon{font-family:var(--accent-font); font-style:italic; font-size:13px; color:var(--gold); margin-bottom:10px; display:block;}
+  .card h3{font-family:var(--display); font-size:1.08rem; font-weight:600; margin-bottom:9px; line-height:1.3;}
+  .card p{font-size:0.87rem; color:var(--dim); margin-bottom:14px; flex:1;}
+  .tech-row{display:flex; gap:6px; flex-wrap:wrap; margin-bottom:16px;}
+  .tech-row span{font-family:var(--body); font-size:10.5px; padding:3px 9px; border:1px solid var(--line); border-radius:999px; color:var(--blush);}
+  .repo-link{font-family:var(--accent-font); font-style:italic; font-size:14px; color:var(--rose); border-bottom:1px solid var(--gold-soft); align-self:flex-start; padding-bottom:1px;}
+  .repo-link:hover{color:var(--blush); border-color:var(--gold);}
+
+  .skills-cols{display:grid; grid-template-columns:repeat(4,1fr); gap:32px;}
+  @media (max-width:760px){.skills-cols{grid-template-columns:repeat(2,1fr);}}
+  .skill-col h4{font-family:var(--accent-font); font-style:italic; color:var(--rose); font-size:1.05rem; margin-bottom:14px; border-bottom:1px solid var(--line); padding-bottom:10px;}
+  .skill-col ul{list-style:none;}
+  .skill-col li{font-size:0.9rem; color:var(--dim); padding:6px 0;}
+  .skill-col li::before{content:'✦ '; color:var(--gold); font-size:10px;}
+
+  footer{padding:110px 0 60px; text-align:center;}
+  footer .about-text{margin-bottom:0;}
+  .foot-links{display:flex; gap:26px; justify-content:center; flex-wrap:wrap; margin-top:44px; font-family:var(--accent-font); font-style:italic; font-size:16px;}
+  .foot-links a{color:var(--dim); border-bottom:1px solid transparent;}
+  .foot-links a:hover{color:var(--blush); border-color:var(--gold);}
+  .copyright{margin-top:60px; font-size:11px; color:#7a5560; letter-spacing:0.04em;}
+
+  .reveal{opacity:0; transform:translateY(18px); transition:opacity 0.7s ease, transform 0.7s ease;}
+  .reveal.in{opacity:1; transform:translateY(0);}
+</style>
 </head>
 <body>
 
-  <!-- ===== HERO SECTION ===== -->
-  <header>
-    <div class="hero-bg-glow"></div>
-    <div class="hero-content">
-      <p class="hero-sub">BS Software Engineering · Final Year</p>
-      <h1 class="glow">Rameesha Shahid</h1>
-      <div class="underline"></div>
-      <p class="hero-tagline">Software Engineer specializing in Intelligent Data Pipelines, Computer Vision Frameworks, and Secure Architectures.</p>
-      <div class="hero-links">
-        <a href="#portfolio" class="btn btn-primary">View My Projects</a>
-        <a href="#contact" class="btn btn-secondary">Get In Touch</a>
+<nav>
+  <div class="wrap">
+    <div class="brand">Rameesha <em>Shahid</em></div>
+    <div class="navlinks">
+      <a href="#work">Work</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-inner">
+    <div class="eyebrow">B.S. Software Engineering · Final Year · University of Lahore</div>
+    <h1>Rameesha Shahid</h1>
+    <svg class="flourish-under" viewBox="0 0 120 14" fill="none"><path d="M2 7C20 -2 30 16 45 7C60 -2 70 16 85 7C95 1 105 7 118 7" stroke="#cfa25e" stroke-width="1.2"/></svg>
+    <p class="hero-tag">Building at the intersection of computer vision, cybersecurity, and full-stack engineering — with an eye for architecture that's as considered as its design.</p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="#work">View the portfolio</a>
+      <a class="btn btn-outline" href="mailto:rameeshashahid2@gmail.com">Say hello</a>
+    </div>
+
+    <div class="seals-row reveal">
+      <div class="seal-block"><div class="seal"><div class="n">3.83</div><div class="l">/ 4.00</div></div><div class="cap">Cumulative CGPA</div></div>
+      <div class="seal-block"><div class="seal"><div class="n">1st</div><div class="l">in batch</div></div><div class="cap">HEC NSCT Rank</div></div>
+      <div class="seal-block"><div class="seal"><div class="n">96.7</div><div class="l">percentile</div></div><div class="cap">Top 3.3% nationally</div></div>
+      <div class="seal-block"><div class="seal"><div class="n">17</div><div class="l">repos</div></div><div class="cap">Public projects</div></div>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap">
+    <div class="divider reveal">
+      <div class="rule"></div>
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M11 2C11 2 12 8 17 9C12 10 11 16 11 16C11 16 10 10 5 9C10 8 11 2 11 2Z" fill="#cfa25e"/></svg>
+      <div class="rule"></div>
+    </div>
+    <div class="about-text reveal">
+      <p><span class="drop">F</span>inal-year Software Engineering student with hands-on experience across AI/ML, computer vision, full-stack web and mobile development, and cybersecurity. Rameesha has independently built 17+ public projects — from real-time detection pipelines to full-stack platforms — and is currently completing the Google Cybersecurity Professional Certificate and DeepLearning.AI's Deep Learning Specialization.</p>
+    </div>
+    <div class="certs reveal">
+      <div class="cert-chip">Google Cybersecurity Professional Certificate — in progress</div>
+      <div class="cert-chip">Deep Learning Specialization, DeepLearning.AI — in progress</div>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="section-eyebrow">Selected Work</div>
+      <h2>Every project, all in one place</h2>
+    </div>
+
+    <div class="project-grid">
+
+      <div class="card reveal">
+        <span class="ribbon">CodeAlpha Internship · NLP</span>
+        <h3>Language Translation App</h3>
+        <p>A Streamlit app translating text across 35+ languages via Google Translate, with text-to-speech playback and one-click copy — no API key required.</p>
+        <div class="tech-row"><span>Python</span><span>Streamlit</span></div>
+        <a class="repo-link" href="https://github.com/rameeshas2/CodeAlpha_LanguageTranslation" target="_blank" rel="noopener">View repository ↗</a>
+      </div>
+
+      <div class="card reveal">
+        <span class="ribbon">CodeAlpha Internship · Computer Vision</span>
+        <h3>Object Detection &amp; Tracking</h3>
+        <p>Real-time multi-object detection and tracking from webcam, video, or image input, built on YOLOv8 and ByteTrack with a Streamlit interface.</p>
+        <div class="tech-row"><span>YOLOv8</span><span>ByteTrack</span><span>OpenCV</span></div>
+        <a class="repo-link" href="https://github.com/rameeshas2/CodeAlpha_ObjectDetectionTracking" target="_blank" rel="noopener">View repository ↗</a>
+      </div>
+
+      <div class="card reveal">
+        <span class="ribbon">CodeAlpha Internship · NLP</span>
+        <h3>FAQ Chatbot</h3>
+        <p>An NLP-driven FAQ chatbot that preprocesses text with NLTK and matches queries to the most relevant answer using TF-IDF and cosine similarity.</p>
+        <div class="tech-row"><span>Python</span><span>NLTK</span><span>TF-IDF</span></div>
+        <a class="repo-link" href="https://github.com/rameeshas2/CodeAlpha_FAQChatbot" target="_blank" rel="noopener">View repository ↗</a>
+      </div>
+
+      <div class="card reveal">
+        <span class="ribbon">Computer Vision</span>
+        <h3>Hand Tracking &amp; Gesture Control</h3>
+        <p>A real-time hand tracking system with gesture-based volume control and live finger counting, packaged as a reusable tracking module.</p>
+        <div class="tech-row"><span>OpenCV</span><span>MediaPipe</span><span>NumPy</span></div>
+        <a class="repo-link" href="https://github.com/rameeshas2/OpenCV-Hand-Tracking-Control" target="_blank" rel="noopener">View repository ↗</a>
+      </div>
+
+      <div class="card reveal">
+        <span class="ribbon">Deep Learning</span>
+        <h3>Flower Classification (CNN + ResNet18)</h3>
+        <p>A transfer-learning flower classifier with full preprocessing and training pipeline, deployed as a live Streamlit app for real-time predictions.</p>
+        <div class="tech-row"><span>PyTorch</span><span>ResNet18</span><span>Streamlit</span></div>
+        <a class="repo-link" href="https://github.com/rameeshas2/Flower-Classification-CNN-ResNet18" target="_blank" rel="noopener">View repository ↗</a>
+      </div>
+
+      <div class="card reveal">
+        <span class="ribbon">Data Science</span>
+        <h3>Mental Health Prediction — ML Analysis</h3>
+        <p>An end-to-end ML pipeline predicting treatment-seeking behavior from the OSMI Mental Health in Tech survey, covering preprocessing through evaluation.</p>
+        <div class="tech-row"><span>Scikit-learn</span><span>Pandas</span></div>
+        <a class="repo-link" href="https://github.com/rameeshas2/Mental-Health-Prediction-ML-Analysis" target="_blank" rel="noopener">View repository ↗</a>
+      </div>
+
+      <div class="card reveal">
+        <span class="ribbon">Full-Stack · Django</span>
+        <h3>Commerce Auction Platform</h3>
+        <p>An eBay-inspired auction platform: listings, bidding, watchlists, comments, and category browsing on a relational database backend.</p>
+        <div class="tech-row"><span>Django</span><span>SQL</span></div>
+        <a class="repo-link" href="https://github.com/rameeshas2/Commerce-Auction-Platform" target="_blank" rel="noopener">View repository ↗</a>
+      </div>
+
+      <div class="card reveal">
+        <span class="ribbon">Full-Stack · Django</span>
+        <h3>Django Mail Client</h3>
+        <p>A single-page email client with asynchronous sending, mailbox navigation, archiving, and reply flows via the Fetch API.</p>
+        <div class="tech-row"><span>Django</span><span>JavaScript</span></div>
+        <a class="repo-link" href="https://github.com/rameeshas2/Django-Mail-Client" target="_blank" rel="noopener">View repository ↗</a>
+      </div>
+
+      <div class="card reveal">
+        <span class="ribbon">Full-Stack · Django</span>
+        <h3>Wiki Encyclopedia Platform</h3>
+        <p>A Wikipedia-inspired app for browsing, searching, creating, and editing Markdown-based articles through a responsive interface.</p>
+        <div class="tech-row"><span>Django</span><span>Markdown</span></div>
+        <a class="repo-link" href="https://github.com/rameeshas2/Wiki-Encyclopedia-Platform" target="_blank" rel="noopener">View repository ↗</a>
+      </div>
+
+      <div class="card reveal">
+        <span class="ribbon">Mobile</span>
+        <h3>StudyTask Android App</h3>
+        <p>A student task manager with secure Firebase Authentication and live Cloud Firestore sync across a Material Design interface.</p>
+        <div class="tech-row"><span>Java</span><span>Firebase</span></div>
+        <a class="repo-link" href="https://github.com/rameeshas2/StudyTask-Android-App" target="_blank" rel="noopener">View repository ↗</a>
+      </div>
+
+      <div class="card reveal">
+        <span class="ribbon">Web</span>
+        <h3>Fiorella Beauty E-Commerce Website</h3>
+        <p>A premium, fully responsive skincare and cosmetics retail platform, live and functional with polished interactive UI.</p>
+        <div class="tech-row"><span>HTML/CSS</span><span>JavaScript</span></div>
+        <a class="repo-link" href="https://github.com/rameeshas2/Fiorella-Beauty-ECommerce-Website" target="_blank" rel="noopener">View repository ↗</a>
+      </div>
+
+      <div class="card reveal">
+        <span class="ribbon">Front-End</span>
+        <h3>Google Search Clone</h3>
+        <p>A responsive front-end clone of Google Search, Image Search, and Advanced Search, built for CS50's Web Programming course.</p>
+        <div class="tech-row"><span>HTML</span><span>CSS</span><span>Bootstrap</span></div>
+        <a class="repo-link" href="https://github.com/rameeshas2/Google-Search-Clone" target="_blank" rel="noopener">View repository ↗</a>
+      </div>
+
+      <div class="card reveal">
+        <span class="ribbon">Enterprise Software</span>
+        <h3>Laravel Petrol Pump Management System</h3>
+        <p>Automates fuel inventory tracking, sales logs, employee schedules, and custom financial reporting with built-in authentication.</p>
+        <div class="tech-row"><span>Laravel</span><span>MySQL</span></div>
+        <a class="repo-link" href="https://github.com/rameeshas2/Laravel-PetrolPump-Management-System" target="_blank" rel="noopener">View repository ↗</a>
+      </div>
+
+      <div class="card reveal">
+        <span class="ribbon">Database Systems</span>
+        <h3>Petrol Pump Management System (DB Project)</h3>
+        <p>A gas station management system handling fuel inventory, transactions, employee records, and supplier logistics.</p>
+        <div class="tech-row"><span>PHP</span><span>MySQL</span></div>
+        <a class="repo-link" href="https://github.com/rameeshas2/Petrol-Pump-Mangement-System-Database-Project" target="_blank" rel="noopener">View repository ↗</a>
+      </div>
+
+      <div class="card reveal">
+        <span class="ribbon">Object-Oriented Design</span>
+        <h3>Medicine Inventory Management System</h3>
+        <p>A C++ program for managing medicine inventory — adding, updating, billing, and order tracking — with persistent file handling.</p>
+        <div class="tech-row"><span>C++</span><span>OOP</span></div>
+        <a class="repo-link" href="https://github.com/rameeshas2/Medicine-Inventory-Management-System" target="_blank" rel="noopener">View repository ↗</a>
+      </div>
+
+      <div class="card reveal">
+        <span class="ribbon">Object-Oriented Design</span>
+        <h3>Hospital Management System</h3>
+        <p>A C++ system for doctor and patient profiles, bed availability tracking, and password-protected access.</p>
+        <div class="tech-row"><span>C++</span><span>OOP</span></div>
+        <a class="repo-link" href="https://github.com/rameeshas2/Hospital-Management-System-in-CPP" target="_blank" rel="noopener">View repository ↗</a>
+      </div>
+
+      <div class="card reveal">
+        <span class="ribbon">UI/UX Design</span>
+        <h3>Clear Spectrum — Autism HCI Case Study</h3>
+        <p>A Figma UI/UX case study for an autism support app: visual routines, emotion tracking, and AA-accessible, calming design patterns.</p>
+        <div class="tech-row"><span>Figma</span><span>WCAG</span></div>
+        <a class="repo-link" href="https://github.com/rameeshas2/Clear-Spectrum-Autism--HCI-Case-Study" target="_blank" rel="noopener">View repository ↗</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="section-eyebrow">Toolbox</div>
+      <h2>Skills &amp; technologies</h2>
+    </div>
+    <div class="skills-cols reveal">
+      <div class="skill-col">
+        <h4>Languages</h4>
+        <ul><li>Python</li><li>C++</li><li>Java</li><li>PHP</li><li>JavaScript</li><li>HTML5 / CSS3</li></ul>
+      </div>
+      <div class="skill-col">
+        <h4>AI &amp; Computer Vision</h4>
+        <ul><li>YOLOv8</li><li>PyTorch</li><li>MediaPipe</li><li>OpenCV</li><li>EasyOCR</li></ul>
+      </div>
+      <div class="skill-col">
+        <h4>Web &amp; Mobile</h4>
+        <ul><li>Django</li><li>Laravel</li><li>React</li><li>Android SDK</li><li>Bootstrap</li></ul>
+      </div>
+      <div class="skill-col">
+        <h4>Infra, Security &amp; Design</h4>
+        <ul><li>Kali Linux</li><li>OpenVAS (GVM)</li><li>Docker</li><li>Git / GitHub</li><li>Figma</li></ul>
       </div>
     </div>
-  </header>
+  </div>
+</section>
 
-  <!-- ===== ACADEMIC EXCELLENCE & METRICS ===== -->
-  <section id="about">
-    <div class="container">
-      <h2>Academic Profile & Honors</h2>
-      <p class="section-desc">Validating theoretical core competencies through national benchmarks.</p>
-      
-      <div class="metrics-grid">
-        <div class="metric-card">
-          <h3>3.83</h3>
-          <p>Cumulative CGPA</p>
-        </div>
-        <div class="metric-card">
-          <h3>1st Position</h3>
-          <p>HEC NSCT Batch Rank</p>
-        </div>
-        <div class="metric-card">
-          <h3>96.7th</h3>
-          <p>National Percentile</p>
-        </div>
-      </div>
-
-      <div class="about-card">
-        <p>
-          Hi, I'm <strong>Rameesha</strong> — a Software Engineering student at the <strong>University of Lahore</strong>. Ranked in the top 3.3% of IT graduates nationwide across Pakistan, I blend disciplined back-end logic with beautiful, modern interface designs. I am passionate about constructing intuitive systems that make complex technical processing feel effortless and elegant.
-        </p>
-      </div>
+<footer id="contact">
+  <div class="wrap">
+    <div class="divider reveal">
+      <div class="rule"></div>
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M11 2C11 2 12 8 17 9C12 10 11 16 11 16C11 16 10 10 5 9C10 8 11 2 11 2Z" fill="#cfa25e"/></svg>
+      <div class="rule"></div>
     </div>
-  </section>
-
- <!-- ===== PORTFOLIO GRID ===== -->
-  <section id="portfolio">
-    <div class="container">
-      <h2>Featured Engineering Portfolio</h2>
-      <p class="section-desc">A collection of my web applications, deep learning projects, and technical systems.</p>
-
-      <div class="project-grid">
-
-        <!-- 1. FINAL YEAR PROJECT -->
-        <div class="project-card" data-category="ai">
-          <div class="card-glow"></div>
-          <div class="project-content">
-            <span class="project-tag tag-flagship">Flagship Capstone Project</span>
-            <h3>AI Smart Glasses & Hand Tracking</h3>
-            <p>AI-powered smart glasses for real-time text translation, object detection, building identification, and hand gesture control using computer vision models.</p>
-            <div class="project-tech">Python · YOLOv8 · MediaPipe · OpenCV · EasyOCR · NumPy</div>
-          </div>
-        </div>
-
-        <!-- 3. FLOWER CLASSIFICATION -->
-        <div class="project-card" data-category="ai">
-          <div class="card-glow"></div>
-          <div class="project-content">
-            <span class="project-tag">Deep Learning</span>
-            <h3>Flower Classification CNN (ResNet18)</h3>
-            <p>Flower image classification using CNN and PyTorch with Transfer Learning. Includes model training and a Streamlit web app for real-time predictions.</p>
-            <div class="project-tech">PyTorch · Python · ResNet18 · Streamlit · Computer Vision</div>
-          </div>
-        </div>
-        
-        <!-- 8. COMMERCE AUCTION PLATFORM -->
-        <div class="project-card" data-category="web">
-          <div class="card-glow"></div>
-          <div class="project-content">
-            <span class="project-tag">Full-Stack Django</span>
-            <h3>Commerce Auction Platform</h3>
-            <p>An online auction website built with Django where users can create auction listings, place bids, comment on items, and manage personal watchlists.</p>
-            <div class="project-tech">Django · Python · SQLite · Relational Database Systems</div>
-          </div>
-        </div>
-
-        <!-- 5. PENETRATION TESTING LAB -->
-        <div class="project-card" data-category="security">
-          <div class="card-glow"></div>
-          <div class="project-content">
-            <span class="project-tag">Cybersecurity</span>
-            <h3>Enterprise Vulnerability Assessment Lab</h3>
-            <p>A cybersecurity lab built with Kali Linux, Docker, and Greenbone GVM (OpenVAS) to scan containerized targets and systems for security vulnerabilities.</p>
-            <div class="project-tech">Kali Linux · Greenbone GVM (OpenVAS) · Docker · Core WordPress</div>
-          </div>
-        </div>
-
-        <!-- 6. STUDYTASK ANDROID APP -->
-        <div class="project-card" data-category="mobile">
-          <div class="card-glow"></div>
-  ---
-          <div class="project-content">
-            <span class="project-tag">Mobile Frameworks</span>
-            <h3>StudyTask Android Application</h3>
-            <p>A student task management app built with Java and Android SDK. Uses Firebase Authentication for users and Cloud Firestore for live database synchronization.</p>
-            <div class="project-tech">Java · Android SDK · Firebase Auth · Cloud Firestore · Material Design 3</div>
-          </div>
-        </div>
-
-        <!-- 7. DJANGO MAIL CLIENT -->
-        <div class="project-card" data-category="web">
-          <div class="card-glow"></div>
-          <div class="project-content">
-            <span class="project-tag">Web Platforms</span>
-            <h3>Django Asynchronous Mail Client</h3>
-            <p>A single-page email client built with Django and JavaScript. Supports composing, viewing, archiving, and replying to messages dynamically without page reloads.</p>
-            <div class="project-tech">Django · Python · JavaScript (ES6) · Fetch API · Async Routing</div>
-          </div>
-        </div>
-
-
-        <!-- 9. WIKI ENCYCLOPEDIA PLATFORM -->
-        <div class="project-card" data-category="web">
-          <div class="card-glow"></div>
-          <div class="project-content">
-            <span class="project-tag">Web Platforms</span>
-            <h3>Wiki Encyclopedia Platform</h3>
-            <p>A Wikipedia-style web application built with Django and Python. Allows users to search, create, and edit encyclopedia entries using Markdown formatting.</p>
-            <div class="project-tech">Python · Django · Markdown Parsing · Client-Side Rendering</div>
-          </div>
-        </div>
-
-        <!-- 10. MENTAL HEALTH PREDICTION -->
-        <div class="project-card" data-category="ai">
-          <div class="card-glow"></div>
-          <div class="project-content">
-           <span class="project-tag">Data Science</span>
-            <h3>Mental Health Prediction ML Analysis</h3>
-            <p>Machine learning project that predicts workplace mental health treatment requirements using Python. Includes data cleaning, visual exploration, and model evaluation.</p>
-            <div class="project-tech">Python · Scikit-Learn · Pandas · NumPy · Classification Pipelines</div>
-          </div>
-        </div>
-
-        <!-- 11. PETROL PUMP MANAGEMENT -->
-        <div class="project-card" data-category="web">
-          <div class="card-glow"></div>
-          <div class="project-content">
-            <span class="project-tag">Enterprise Software</span>
-            <h3>Petrol Pump Management System</h3>
-            <p>A business automation platform built with Laravel and PHP to manage gas station inventory, fuel sales, supplier logs, and employee tracking data.</p>
-            <div class="project-tech">PHP · MySQL · Laravel · Bootstrap · Business Logic</div>
-          </div>
-        </div>
-
-        <!-- 12. MEDICINE INVENTORY SYSTEM -->
-        <div class="project-card" data-category="systems">
-          <div class="card-glow"></div>
-          <div class="project-content">
-            <span class="project-tag">Object-Oriented Design</span>
-            <h3>Medicine Inventory Management System</h3>
-            <p>A medicine inventory management system built in C++ using core Object-Oriented Programming (OOP) principles, data encapsulation, and persistent file handling.</p>
-            <div class="project-tech">C++ · Object-Oriented Programming · File Stream Handling</div>
-          </div>
-        </div>
-
-        <!-- 13. HOSPITAL MANAGEMENT SYSTEM -->
-        <div class="project-card" data-category="systems">
-          <div class="card-glow"></div>
-          <div class="project-content">
-            <span class="project-tag">Object-Oriented Design</span>
-            <h3>Hospital Management System</h3>
-            <p>A healthcare administration application built with C++ and file streams to manage doctor registries, patient records, and real-time bed allocations.</p>
-            <div class="project-tech">C++ · Structural Paradigms · File Streams · Console UI</div>
-          </div>
-        </div>
-
-        <!-- 14. GOOGLE CLONE -->
-        <div class="project-card" data-category="web">
-          <div class="card-glow"></div>
-          <div class="project-content">
-            <span class="project-tag">Front-End Interface</span>
-            <h3>Google Search Front-End Clone</h3>
-            <p>A responsive front-end clone of Google Search, Image Search, and Advanced Search built with fluid grids to match typographic weights and layouts.</p>
-            <div class="project-tech">HTML5 · CSS3 · Bootstrap Layouts · Responsive Design</div>
-          </div>
-        </div>
-
-        <!-- 15. CLEAR SPECTRUM CASE STUDY -->
-        <div class="project-card" data-category="design">
-          <div class="card-glow"></div>
-          <div class="project-content">
-            <span class="project-tag">Accessibility Design</span>
-            <h3>Clear Spectrum Autism Support App</h3>
-            <p>A high-fidelity UI/UX case study for a mobile autism support app designed in Figma using WCAG accessibility metrics and user-centered design principles.</p>
-            <div class="project-tech">Figma · Accessibility Standards · Prototyping · HCI Research</div>
-          </div>
-        </div>
-
-        <!-- 2. FIORELLA BEAUTY -->
-        <div class="project-card" data-category="web">
-          <div class="card-glow"></div>
-          <div class="project-content">
-            <span class="project-tag tag-premium">Premium Web Live</span>
-            <h3>Fiorella Beauty E-Commerce Website</h3>
-            <p>A responsive beauty and skincare e-commerce website featuring smooth front-end animations, fluid layouts, and clean user interfaces.</p>
-            <div class="project-tech">Wix Studio · UI / UX</div>
-          </div>
-        </div>
-        
-        <!-- 4. FREESTANDING KERNEL -->
-        <div class="project-card" data-category="systems">
-          <div class="card-glow"></div>
-          <div class="project-content">
-            <span class="project-tag">Systems Engineering</span>
-            <h3>Freestanding Minimal OS Kernel ("KOS")</h3>
-            <p>A lightweight bare-metal operating system kernel built for low-power IoT devices. Features basic x86 Assembly bootstrapping, hardware timers, and task switching.</p>
-            <div class="project-tech">C · Assembly (x86) · Freestanding Compilers · Hardware Timers</div>
-          </div>
-        </div>
-
-      </div>
+    <div class="section-eyebrow reveal">Currently open to opportunities</div>
+    <h2 class="reveal">Let's build something worth building.</h2>
+    <p class="hero-tag reveal" style="margin-top:16px;">Looking for AI/ML, computer vision, or cybersecurity internships and roles. Always glad to walk through the architecture behind any project here.</p>
+    <div class="hero-cta reveal">
+      <a class="btn btn-primary" href="mailto:rameeshashahid2@gmail.com">rameeshashahid2@gmail.com</a>
+      <a class="btn btn-outline" href="https://github.com/rameeshas2" target="_blank" rel="noopener">GitHub</a>
     </div>
-  </section>
-
-  <!-- ===== CONTACT ===== -->
-  <section id="contact">
-    <div class="container">
-      <h2>Let's Connect</h2>
-      <p class="section-desc">Open for strategic opportunities, internships, and technical engineering discussions.</p>
-      
-      <form class="glass-form" onsubmit="event.preventDefault();">
-        <div class="form-row">
-          <div class="form-group">
-            <label>Name</label>
-            <input type="text" placeholder="Your Name" required>
-          </div>
-          <div class="form-group">
-            <label>Email</label>
-            <input type="email" placeholder="rameeshasahid2@gmail.com" required>
-          </div>
-        </div>
-        <div class="form-group">
-          <label>Message</label>
-          <textarea rows="5" placeholder="Let's build something beautiful..."></textarea>
-        </div>
-        <button type="submit" class="btn btn-submit">Send Message</button>
-      </form>
+    <div class="foot-links reveal">
+      <a href="https://github.com/rameeshas2" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://linkedin.com/in/rameesha-shahid2/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://rameeshas2.github.io" target="_blank" rel="noopener">rameeshas2.github.io</a>
     </div>
-  </section>
+    <div class="copyright">© 2026 Rameesha Shahid — Lahore, Pakistan</div>
+  </div>
+</footer>
 
-  <!-- ===== FOOTER ===== -->
-  <footer>
-    <p>© 2026 Rameesha Shahid. Tailored with elegance and technical precision.</p>
-    <div class="footer-links">
-      <a href="https://linkedin.com/in/rameesha-shahid2/" target="_blank">LinkedIn</a>
-      <a href="https://github.com/rameeshas2" target="_blank">GitHub</a>
-    </div>
-  </footer>
+<script>
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {threshold:0.12});
+  revealEls.forEach(el => io.observe(el));
+</script>
 
 </body>
 </html>
