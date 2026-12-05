@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Rameesha Shahid — Portfolio</title>
@@ -105,10 +108,20 @@
     transition:transform 0.25s, border-color 0.25s;
     display:flex; flex-direction:column;
   }
-  .card:hover{transform:translateY(-4px); border-color:var(--gold);   .card.featured{grid-column:span 2; border-color:var(--gold); background:linear-gradient(160deg, var(--wine-3), #4a1d2d);}
-  .card.featured h3{font-size:1.3rem;}
-  .card.featured p{font-size:0.95rem;}
-  @media (max-width:640px){.card.featured{grid-column:auto;}}}
+  .card:hover{transform:translateY(-4px); border-color:var(--gold);  }   .card.featured{
+    grid-column:1 / -1;
+    display:grid; grid-template-columns:1.1fr 1fr; gap:36px; align-items:center;
+    padding:34px;
+    border-color:var(--gold);
+    background:linear-gradient(160deg, var(--wine-3), #4a1d2d);
+    box-shadow:0 0 0 1px var(--gold-soft), 0 18px 50px rgba(0,0,0,0.35);
+  }
+  .card.featured .feat-text{display:flex; flex-direction:column;}
+  .card.featured h3{font-size:1.6rem;}
+  .card.featured p{font-size:0.98rem; flex:none;}
+  .card.featured .shot{width:100%; display:block; border:1px solid var(--line); border-radius:8px; box-shadow:0 10px 30px rgba(0,0,0,0.4);}
+  @media (max-width:900px){.card.featured{grid-template-columns:1fr;}}
+  @media (max-width:640px){.card.featured{grid-column:auto;}}
   .ribbon{font-family:var(--accent-font); font-style:italic; font-size:13px; color:var(--gold); margin-bottom:10px; display:block;}
   .card h3{font-family:var(--display); font-size:1.08rem; font-weight:600; margin-bottom:9px; line-height:1.3;}
   .card p{font-size:0.87rem; color:var(--dim); margin-bottom:14px; flex:1;}
@@ -195,13 +208,21 @@
     </div>
 
     <div class="project-grid">
-      <div class="card featured reveal">
-        <span class="ribbon">Featured · Semester Project · NLP &amp; Computer Vision</span>
-        <h3>Flower Atlas: Explainable Flower Recognition with NLG</h3>
-        <p>An app that does more than name a flower. A ResNet18 CNN classifies it, Grad-CAM shows where the model looked, k-means reads the petal colours, and a natural language generation engine writes a description in English and Urdu, with wording that changes with the model's confidence.</p>
-        <div class="tech-row"><span>PyTorch</span><span>ResNet18</span><span>Grad-CAM</span><span>NLG</span><span>Streamlit</span></div>
-        <a class="repo-link" href="https://github.com/rameeshas2/FlowerAtlas-Classification-CNN-ResNet18-NLG" target="_blank" rel="noopener">View repository ↗</a>
-      </div>
+           
+<div class="card featured reveal">
+  <div class="feat-text">
+    <span class="ribbon">Featured · Final Semester Project · NLP & Computer Vision</span>
+    <h3>Flower Atlas: Explainable Flower Recognition</h3>
+    <p>A ResNet18 CNN classifies five flower species, while Grad-CAM visualizes model attention, K-means extracts petal colours, and NLG generates confidence-aware descriptions in English and Urdu.</p>
+    <div class="tech-row">
+      <span>PyTorch</span><span>ResNet18</span>
+      <span>Grad-CAM</span><span>NLG</span><span>Streamlit</span>
+    </div>
+    <a class="repo-link" href="https://github.com/rameeshas2/FlowerAtlas-Classification-CNN-ResNet18-NLG" target="_blank" rel="noopener">View repository ↗</a>
+  </div>
+  <img class="shot" src="images/flower-atlas.png" alt="Flower Atlas application">
+</div>
+
 
       <div class="card reveal">
         <span class="ribbon">CodeAlpha Internship · NLP</span>
