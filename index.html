@@ -56,6 +56,13 @@
   .seal .n{font-family:var(--display); font-size:1.1rem; font-weight:600; color:var(--gold);}
   .seal .l{font-family:var(--accent-font); font-style:italic; font-size:10px; color:var(--dim); letter-spacing:0.03em; margin-top:1px;}
 
+.project-icon {
+  font-size: 28px;
+  color: var(--gold);
+  margin-bottom: 12px;
+  display: inline-block;
+}
+
   nav{position:fixed; top:0; left:0; right:0; z-index:50; background:rgba(33,13,19,0.82); backdrop-filter:blur(10px); border-bottom:1px solid var(--line);}
   nav .wrap{display:flex; align-items:center; justify-content:space-between; height:70px;}
   .brand{font-family:var(--display); font-size:1.15rem; letter-spacing:0.02em;}
@@ -196,14 +203,28 @@
 
     <div class="project-grid">
       <div class="card featured reveal">
-        <div class="feat-text">
-          <span class="ribbon">Featured · Final Semester Project · NLP &amp; Computer Vision</span>
-          <h3>Flower Atlas: Explainable Flower Recognition with NLG</h3>
-          <p>ResNet18 CNN classifies the flower, Grad-CAM shows where the model looked, k-means reads the petal colours, and a natural language generation engine writes a description in English and Urdu, with wording that changes with the model's confidence.</p>
-          <div class="tech-row"><span>PyTorch</span><span>ResNet18</span><span>Grad-CAM</span><span>NLG</span><span>Streamlit</span></div>
-          <a class="repo-link" href="https://github.com/rameeshas2/FlowerAtlas-Classification-CNN-ResNet18-NLG" target="_blank" rel="noopener">View repository ↗</a>
-        </div>
-      </div>
+  <div class="feat-text">
+
+    <span class="project-icon" aria-hidden="true">✿</span>
+
+    <span class="ribbon">Featured · Final Semester Project · NLP &amp; Computer Vision</span>
+
+    <h3>Flower Atlas: Explainable Flower Recognition</h3>
+
+    <p>A ResNet18 CNN classifies five flower species, while Grad-CAM visualizes model attention, K-means extracts petal colours, and NLG generates confidence-aware descriptions in English and Urdu.</p>
+
+    <div class="tech-row">
+      <span>PyTorch</span>
+      <span>ResNet18</span>
+      <span>Grad-CAM</span>
+      <span>NLG</span>
+      <span>Streamlit</span>
+    </div>
+
+    <a class="repo-link" href="https://github.com/rameeshas2/FlowerAtlas-Classification-CNN-ResNet18-NLG" target="_blank" rel="noopener">View repository ↗</a>
+
+  </div>
+</div>
 
       <div class="card reveal">
         <span class="ribbon">CodeAlpha Internship · NLP</span>
